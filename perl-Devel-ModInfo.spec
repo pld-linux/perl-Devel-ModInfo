@@ -7,18 +7,19 @@
 Summary:	Devel::ModInfo - documenting system for Perl modules without creating runtime overhead
 Summary(pl.UTF-8):	Devel::ModInfo - system dokumentacji modułów Perla bez narzutu w czasie wykonywania
 Name:		perl-Devel-ModInfo
-Version:	0.05
-Release:	4
+Version:	2.04
+Release:	1
 License:	Artistic
 Group:		Development/Languages/Perl
 Source0:	http://www.cpan.org/modules/by-module/%{pdir}/%{pdir}-%{pnam}-%{version}.tar.gz
-# Source0-md5:	68b98713efba6de10af41bde55777b04
+# Source0-md5:	6404602fec88b37e98dce2a66703c13a
 URL:		http://search.cpan.org/dist/Devel-ModInfo/
 BuildRequires:	perl-devel >= 1:5.8.0
 BuildRequires:	rpm-perlprov >= 4.1-13
 %if %{with tests}
 BuildRequires:	perl-Parse-RecDescent
 BuildRequires:	perl-XML-DOM
+BuildRequires:	perl-XML-Parser
 %endif
 BuildArch:	noarch
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -51,6 +52,8 @@ rm -rf $RPM_BUILD_ROOT
 
 %{__make} install \
 	DESTDIR=$RPM_BUILD_ROOT
+
+%{__rm} $RPM_BUILD_ROOT%{perl_vendorlib}/Devel/ModInfo/Tutorial.pod
 
 %clean
 rm -rf $RPM_BUILD_ROOT
